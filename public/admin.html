@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TE Assistant — Admin Dashboard</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo-emblem.png" />
+<style>
+  body { overflow: auto; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+  .top h1 { margin: 0; font-size: 22px; }
+  .top .sub { color: var(--muted); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .kpi b { font-size: 26px; display: block; } .kpi span { color: var(--muted); font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .box h3 { margin: 0 0 12px; font-size: 15px; }
+  .bar { display: grid; grid-template-columns: 170px 1fr 40px; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 8px; }
+  .bar .track { background: #eef2f7; border-radius: 6px; height: 10px; overflow: hidden; }
+  .bar .fill { background: var(--te-green); height: 100%; border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; background: #f8fafc; }
+  .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+  select, input { font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .details { color: var(--muted); max-width: 360px; }
+  @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div style="display:flex;gap:14px;align-items:center"><img src="logo-full.png" alt="TradeEthiopia" style="height:44px" /><div><h1>AI Assistant · Admin dashboard</h1><div class="sub">Leads and requests captured by the AI agent across TradeEthiopia, TESBINN and Enisra</div></div></div>
+    <div class="filters">
+      <input id="key" type="password" placeholder="Admin key (if set)" />
+      <button class="btn ghost" id="exportBtn">Export CSV</button>
+      <button class="btn primary" id="refresh">Refresh</button>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="box"><h3>Leads by type</h3><div id="byType"></div></div>
+    <div class="box"><h3>Agent tool usage</h3><div id="tools"></div></div>
+  </div>
+  <div class="box">
+    <div class="top" style="margin-bottom:10px"><h3 style="margin:0">All requests</h3>
+      <div class="filters">
+        <select id="fType"><option value="">All types</option><option value="quote">Quote (RFQ)</option><option value="training">Training</option><option value="job_seeker">Job seeker</option><option value="employer">Employer</option><option value="consultation">Consultation</option><option value="support">Support</option></select>
+        <input id="fText" placeholder="Search name, contact…" />
+      </div>
+    </div>
+    <table><thead><tr><th>Ref</th><th>Type</th><th>Platform</th><th>Customer</th><th>Details</th><th>Date</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TYPE = { quote: 'Quote (RFQ)', training: 'TESBINN enrollment', job_seeker: 'Enisra job seeker', employer: 'Enisra employer', consultation: 'Consultation', support: 'Support ticket' };
+const SKIP = new Set(['id','type','platform','name','contact','status','createdAt','sessionId','productId','trainingId']);
+let leads = [];
+const headers = () => ({ 'x-admin-key': $('#key').value, 'Content-Type': 'application/json' });
+const bars = (el, obj) => {
+  const max = Math.max(1, ...Object.values(obj));
+  el.innerHTML = Object.entries(obj).sort((a,b) => b[1]-a[1]).map(([k,v]) =>
+    `<div class="bar"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${v}</b></div>`).join('') || '<span class="small">No data yet</span>';
+};
+async function load() {
+  const [s, l] = await Promise.all([fetch('/api/admin/stats', { headers: headers() }), fetch('/api/admin/leads', { headers: headers() })]);
+  if (s.status === 401) { alert('Wrong admin key'); return; }
+  const stats = await s.json(); leads = await l.json();
+  const counts = {}; leads.forEach(x => counts[TYPE[x.type] || x.type] = (counts[TYPE[x.type] || x.type] || 0) + 1);
+  const totalTools = Object.values(stats.toolCalls).reduce((a,b) => a+b, 0);
+  $('#kpis').innerHTML = [
+    [stats.conversations, 'Conversations'], [stats.messages, 'Messages'], [leads.length, 'Leads captured'],
+    [leads.filter(x => x.status === 'New').length, 'New / unhandled'], [totalTools, 'Agent tool calls'],
+    [Object.entries(stats.languages).map(([k,v]) => `${k} ${v}`).join(' · ') || '-', 'Languages'],
+  ].map(([v,t]) => `<div class="kpi"><b>${esc(v)}</b><span>${t}</span></div>`).join('');
+  bars($('#byType'), counts); bars($('#tools'), stats.toolCalls); render();
+}
+function render() {
+  const t = $('#fType').value, q = $('#fText').value.toLowerCase();
+  const list = leads.filter(x => (!t || x.type === t) && (!q || JSON.stringify(x).toLowerCase().includes(q)));
+  $('#rows').innerHTML = list.map(x => {
+    const det = Object.entries(x).filter(([k]) => !SKIP.has(k)).map(([k,v]) => `<b>${esc(k)}:</b> ${esc(v)}`).join('<br>');
+    return `<tr><td><b>${esc(x.id)}</b></td><td><span class="tag">${esc(TYPE[x.type] || x.type)}</span></td><td>${esc(x.platform)}</td>
+      <td>${esc(x.name)}<br><span class="small">${esc(x.contact)}</span></td><td class="details">${det}</td>
+      <td>${new Date(x.createdAt).toLocaleString()}</td>
+      <td><select data-id="${esc(x.id)}">${['New','Contacted','In progress','Won','Closed'].map(s => `<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="small">No requests yet. Try submitting a quote in the chat.</td></tr>';
+}
+$('#rows').addEventListener('change', async e => {
+  if (!e.target.dataset.id) return;
+  await fetch(`/api/admin/leads/${e.target.dataset.id}/status`, { method: 'POST', headers: headers(), body: JSON.stringify({ status: e.target.value }) });
+  load();
+});
+$('#exportBtn').onclick = () => {
+  const keys = [...new Set(leads.flatMap(Object.keys))];
+  const csv = [keys.join(','), ...leads.map(l => keys.map(k => `"${String(l[k] ?? '').replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'te-assistant-leads.csv'; a.click();
+};
+$('#refresh').onclick = load; $('#fType').onchange = render; $('#fText').oninput = render;
+load(); setInterval(load, 15000);
+</script>
+</body>
+</html>

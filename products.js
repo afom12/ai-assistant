@@ -1,0 +1,52 @@
+// Real Trade Ethiopia B2B listings, copied from https://tradethiopia.com/marketplace/b2b/products
+// (snapshot taken Nov 24, 2026). Replace with the live API once the dev team gives access.
+
+export const categories = [
+  { name: 'Coffee', offers: 241 },
+  { name: 'Oilseeds (Sesame, Niger, Linseed)', offers: 103 },
+  { name: 'Pulses & Legumes', offers: 163 },
+  { name: 'Spices (Turmeric, Ginger, Cardamom)', offers: 36 },
+  { name: 'Cereals & Grains', offers: 68 },
+  { name: 'Leather & Hides', offers: 6 },
+  { name: 'Textiles & Garments', offers: 15 },
+  { name: 'Flowers & Horticulture', offers: 100 },
+  { name: 'Minerals & Mining', offers: 5 },
+  { name: 'Machinery & Equipment', offers: 35 },
+  { name: 'Food & Beverages', offers: 29 },
+  { name: 'Chemicals & Plastics', offers: 17 },
+  { name: 'Construction Materials', offers: 6 },
+  { name: 'Energy & Power', offers: 18 },
+  { name: 'Other', offers: 34 },
+];
+export const totalOffers = 876;
+
+export const products = [
+  { id: 'TE01', name: 'Harar Coffee', category: 'Coffee', grade: 'Grade 1', location: 'Harar, Ethiopia', price: '120 USD', moq: '1 container' },
+  { id: 'TE02', name: 'Coffee', category: 'Coffee', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '5,200 USD', moq: '1 container' },
+  { id: 'TE03', name: 'Green Mung', category: 'Pulses & Legumes', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '1,365 USD/MT', moq: '3 containers' },
+  { id: 'TE04', name: 'Red Kidney Bean', category: 'Pulses & Legumes', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Inquire bulk price', moq: '1 container' },
+  { id: 'TE05', name: 'Sesame Seed', category: 'Oilseeds (Sesame, Niger, Linseed)', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Inquire bulk price', moq: '1 container' },
+  { id: 'TE06', name: 'Avocado', category: 'Flowers & Horticulture', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Inquire bulk price', moq: '500 bags' },
+  { id: 'TE07', name: 'Banana', category: 'Flowers & Horticulture', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Inquire bulk price', moq: '1 container' },
+  { id: 'TE08', name: 'Fruit & Vegetable', category: 'Flowers & Horticulture', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Inquire bulk price', moq: '1 container' },
+  { id: 'TE09', name: 'Red Cabbage', category: 'Other', grade: 'Ethiopian', location: 'Addis Ababa, Ethiopia', price: 'Negotiable', moq: '12 ton' },
+  { id: 'TE10', name: 'Ethiopian Opal', category: 'Minerals & Mining', grade: 'Custom', location: 'Addis Ababa, Ethiopia', price: 'Price on request (USD)', moq: '1,000 grams' },
+  { id: 'TE11', name: 'Gemstone', category: 'Minerals & Mining', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Inquire bulk price', moq: '1 container' },
+  { id: 'TE12', name: 'Leather', category: 'Leather & Hides', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Inquire bulk price', moq: '500 bags' },
+  { id: 'TE13', name: 'Ethiopian Pure Leather Shoe', category: 'Leather & Hides', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '2,000 - 5,000 ETB', moq: '1 pair' },
+  { id: 'TE14', name: 'Solar Kit for Home', category: 'Energy & Power', grade: 'Standard', location: 'Zhongshan, China', price: '20.5 USD', moq: '1,000 units' },
+  { id: 'TE15', name: 'Solar Lantern', category: 'Energy & Power', grade: 'Custom', location: 'Zhongshan, China', price: '10.3 USD', moq: '1,000 pcs' },
+  { id: 'TE16', name: 'Mini Solar Reading Light', category: 'Energy & Power', grade: 'Custom', location: 'Zhongshan, China', price: '1.8 USD', moq: '1,000 pcs' },
+  { id: 'TE17', name: 'Commercial Stainless Steel Flat Burr Coffee Grinder (2kg)', category: 'Machinery & Equipment', grade: 'Standard', location: 'China', price: '185,000 ETB', moq: 'Negotiable' },
+  { id: 'TE18', name: '500g Commercial & Laboratory Drum Coffee Roaster', category: 'Machinery & Equipment', grade: 'Standard', location: 'China', price: '350,000 ETB', moq: 'Negotiable' },
+  { id: 'TE19', name: 'Coffee Moisture Meter', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '95,220 ETB', moq: 'As requested' },
+  { id: 'TE20', name: 'Coffee Color Analyzer', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '274,620 ETB', moq: 'As requested' },
+  { id: 'TE21', name: 'Coffee Screen', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '8,280 ETB', moq: 'As requested' },
+  { id: 'TE22', name: 'Coffee Tray (Cupping)', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '1,438 ETB', moq: 'As requested' },
+  { id: 'TE23', name: 'Kettle', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '82,800 ETB', moq: 'As requested' },
+  { id: 'TE24', name: 'Thermometer', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '6,900 ETB', moq: 'As requested' },
+  { id: 'TE25', name: 'Spittoon', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: '8,000 ETB', moq: 'As requested' },
+  { id: 'TE26', name: 'Cupping Spoon', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Negotiation', moq: 'As requested' },
+  { id: 'TE27', name: 'Digital Scale', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Negotiation', moq: 'As requested' },
+  { id: 'TE28', name: 'SCA Coffee Tasting Wheel Chart', category: 'Machinery & Equipment', grade: 'Standard', location: 'Addis Ababa, Ethiopia', price: 'Negotiation', moq: 'As requested' },
+];

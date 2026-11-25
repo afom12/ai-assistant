@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TradeEthiopia AI Assistant</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="logo-emblem.png" />
+</head>
+<body>
+<div class="app" id="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo"><img src="logo-emblem.png" alt="TradeEthiopia" /></div>
+      <div><div class="brand-name"><span class="t">Trade</span><span class="e">Ethiopia</span></div><div class="brand-sub">AI Assistant</div></div>
+      <button class="close-btn" id="closeSidebar" title="Hide menu">✕</button>
+    </div>
+    <button class="new-chat" id="newChat">+ New conversation</button>
+
+    <div class="section-label">Platforms</div>
+    <div class="platform" data-color="blue">
+      <div class="p-head"><span class="dot blue"></span>TradeEthiopia Marketplace</div>
+      <button class="qa">Find Ethiopian coffee suppliers</button>
+      <button class="qa">Compare coffee roasting equipment</button>
+      <button class="qa">What product categories do you have?</button>
+    </div>
+    <div class="platform">
+      <div class="p-head"><span class="dot green"></span>TESBINN Training</div>
+      <button class="qa">What trainings does TESBINN offer?</button>
+      <button class="qa">I want to learn import and export</button>
+      <button class="qa">Is TESBINN accredited?</button>
+    </div>
+    <div class="platform">
+      <div class="p-head"><span class="dot amber"></span>Enisra Jobs</div>
+      <button class="qa">I'm looking for a job</button>
+      <button class="qa">I want to hire 3 sales staff</button>
+      <button class="qa">How does Enisra work?</button>
+    </div>
+    <div class="platform">
+      <div class="p-head"><span class="dot purple"></span>Services</div>
+      <button class="qa">What services does TradeEthiopia offer?</button>
+      <button class="qa">I need help exporting sesame</button>
+      <button class="qa">ስለ ትሬድ ኢትዮጵያ ንገረኝ</button>
+    </div>
+    <div class="section-label">Our websites</div>
+    <div class="site-links" id="siteLinks"></div>
+    <div class="section-label">Follow us</div>
+    <div class="social-row" id="socialRow"></div>
+    <div class="sidebar-foot">
+      <a href="/admin.html" target="_blank">Admin dashboard →</a>
+    </div>
+  </aside>
+
+  <!-- Chat -->
+  <main class="chat">
+    <header class="chat-head">
+      <button class="icon-btn" id="menuBtn" title="Show menu" aria-label="Menu">☰</button>
+      <div class="head-id">
+        <img class="head-logo" src="logo-emblem.png" alt="" />
+        <div>
+        <div class="chat-title"><span class="t">Trade</span><span class="e">Ethiopia</span> <span class="a">AI Assistant</span></div>
+        <div class="chat-status"><span class="live"></span>Online · English & አማርኛ · TradeEthiopia · TESBINN · Enisra</div>
+        </div>
+      </div>
+      <div class="head-btns">
+        <button class="icon-btn" id="activityBtn" title="Show what the agent is doing">⚡ Agent activity<span class="badge" id="actBadge">0</span></button>
+        <button class="signin-btn" id="signinBtn">Sign in</button>
+        <div class="user-menu" id="userMenu" hidden>
+          <button class="user-chip" id="userChip"><span class="u-avatar" id="uAvatar">A</span><span id="uName">Account</span> ▾</button>
+          <div class="u-drop" id="uDrop" hidden>
+            <div class="u-info" id="uInfo"></div>
+            <button id="myRequestsBtn">📋 My requests</button>
+            <button id="logoutBtn">↩ Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="messages" id="messages">
+      <div class="welcome" id="welcome">
+        <img class="w-logo" src="logo-full.png" alt="TradeEthiopia — Gateway to Ethiopia's Digital Trade" />
+        <h1>How can I help your business today?</h1>
+        <p>I'm the TradeEthiopia AI Assistant. I can find products and suppliers, request quotes, enroll you in TESBINN trainings, register you on Enisra, and connect you with our team — in English or Amharic.</p>
+        <div class="w-grid">
+          <button class="w-card qa"><b>🛒 Source products</b><span>Find Ethiopian coffee suppliers</span></button>
+          <button class="w-card qa"><b>🎓 Get trained</b><span>I want to learn import and export</span></button>
+          <button class="w-card qa"><b>💼 Find talent or jobs</b><span>I want to hire 3 sales staff</span></button>
+          <button class="w-card qa"><b>🌍 Grow globally</b><span>I need help exporting sesame</span></button>
+        </div>
+      </div>
+    </div>
+
+    <form class="composer" id="form">
+      <textarea id="input" rows="1" placeholder="Ask about products, trainings, jobs or services…  ጥያቄዎን ይጻፉ…" maxlength="2000"></textarea>
+      <button type="submit" id="sendBtn" aria-label="Send">➤</button>
+    </form>
+    <div class="disclaimer">AI agent · submits requests only after you confirm · payments are never taken in chat</div>
+  </main>
+
+  <!-- Agent activity -->
+  <aside class="activity" id="activity">
+    <div class="act-head">
+      <div><b>Agent activity</b><div class="act-sub">What the AI is doing, live</div></div>
+      <button class="close-btn" id="closeActivity" title="Hide">✕</button>
+    </div>
+    <div class="timeline" id="timeline"><div class="empty">Send a message to see the agent plan, call tools and take actions.</div></div>
+    <div class="act-stats" id="actStats"></div>
+  </aside>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<!-- Sign in / create account -->
+<div class="modal-back" id="authModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="close-btn m-close" id="authClose" aria-label="Close">✕</button>
+    <img src="logo-full.png" alt="TradeEthiopia" class="m-logo" />
+    <h2 id="authTitle">Sign in to TradeEthiopia</h2>
+    <p class="m-sub" id="authReason">One account for TradeEthiopia, TESBINN and Enisra.</p>
+    <div class="tabs"><button class="tab on" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+    <form id="loginForm" class="m-form">
+      <label>Email or phone<input name="login" required autocomplete="username" /></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password" /></label>
+      <button class="btn primary full" type="submit">Sign in</button>
+    </form>
+    <form id="registerForm" class="m-form" hidden>
+      <label>Full name<input name="name" required autocomplete="name" /></label>
+      <div class="two"><label>Email<input name="email" type="email" autocomplete="email" /></label>
+      <label>Phone<input name="phone" autocomplete="tel" placeholder="09…" /></label></div>
+      <label>Company (optional)<input name="company" autocomplete="organization" /></label>
+      <label>Password<input name="password" type="password" minlength="6" required autocomplete="new-password" /></label>
+      <button class="btn primary full" type="submit">Create account</button>
+    </form>
+    <div class="m-error" id="authError"></div>
+    <div class="m-note">🔒 Your password goes straight to our secure server. The AI assistant never sees it.</div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
