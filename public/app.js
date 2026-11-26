@@ -273,7 +273,15 @@ $('#closeSidebar').onclick = () => setPanel('sidebar', false);
 $('#activityBtn').onclick = () => setPanel('activity', !app.classList.contains('activity-open'));
 $('#closeActivity').onclick = () => setPanel('activity', false);
 $('#scrim').onclick = () => { setPanel('sidebar', false); setPanel('activity', false); };
-try { if (!isSmall()) { setPanel('sidebar', localStorage.getItem('te_sidebar') === '1'); setPanel('activity', localStorage.getItem('te_activity') === '1'); } } catch {}
+function restorePanels() {
+  try { setPanel('sidebar', localStorage.getItem('te_sidebar') === '1'); setPanel('activity', localStorage.getItem('te_activity') === '1'); } catch {}
+}
+if (!isSmall()) restorePanels();
+// On resize across the breakpoint: close overlays when going small, restore saved layout when going big.
+matchMedia('(max-width: 1100px)').addEventListener('change', e => {
+  if (e.matches) { app.classList.remove('sidebar-open', 'activity-open'); $('#menuBtn').classList.remove('on'); $('#activityBtn').classList.remove('on'); }
+  else restorePanels();
+});
 // ---------- accounts ----------
 function setUser(u) {
   currentUser = u;
